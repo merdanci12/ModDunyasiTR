@@ -1,1 +1,137 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><title>ModDünyasıTR — ETS2 & Assetto Corsa</title><style>:root{--bg:#0c0f14;--panel:#141922;--border:#263042;--text:#eef2f8;--muted:#9aa7bd;--accent:#3b82f6;--tag-bg:#1d293d;--tag-text:#93c5fd}*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}header{max-width:1040px;margin:0 auto;padding:28px 20px 16px;border-bottom:1px solid var(--border)}h1{margin:0 0 6px;font-size:28px}.sub{margin:0;color:var(--muted)}.toolbar{max-width:1040px;margin:18px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.filters,.search-wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}button,.btn{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}button.active{background:var(--accent);border-color:var(--accent);color:#fff}input{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:9px 12px;border-radius:10px;font-size:14px;min-width:220px}.grid{max-width:1040px;margin:18px auto 48px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tag{background:var(--tag-bg);color:var(--tag-text);padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}.game{font-size:12px;color:var(--muted)}.card h2{margin:0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}.actions{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}.modal-bg.open{display:flex}.modal{background:var(--panel);border:1px solid var(--border);border-radius:14px;max-width:520px;width:100%;padding:20px;display:flex;flex-direction:column;gap:12px}.modal h3{margin:0;font-size:20px}.modal pre{margin:0;white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--text);font-family:inherit;line-height:1.5}</style></head><body><header><h1>ModDünyasıTR</h1><p class="sub">ETS2, Assetto Corsa ve simülasyon modları — sürüm notları, kurulum ve indirme bağlantıları.</p></header><div class="toolbar"><div class="filters"><button class="active" data-game="all">Tümü</button><button data-game="ets2">ETS2</button><button data-game="assetto">Assetto Corsa</button></div><div class="search-wrap"><input id="search" type="search" placeholder="Mod veya sürüm ara..." /></div></div><main class="grid" id="grid"></main><div class="modal-bg" id="modalBg"><div class="modal"><h3 id="modalTitle"></h3><pre id="modalNotes"></pre><div class="actions"><a class="btn btn-primary" id="modalDownload" target="_blank" rel="noopener noreferrer">İndirmeye Git</a><button id="closeModal">Kapat</button></div></div></div><script>const MODS=[{title:"Özel Skin / Dorse Paketi",game:"ets2",tag:"1.62 uyumlu",desc:"Mod yöneticisinde en üste taşı. İndirme linkini buraya ekleyebilirsin.",url:"https://drive.google.com/drive/folders/MOD_PAKETI_1",notes:"1. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.\n2. Mod Yöneticisinde en üste taşı ve aktifleştir."},{title:"CSP & Trafik Ayar Paketi",game:"assetto",tag:"CSP gerekli",desc:"Preset ve trafik dosyalarını ilgili klasörlere at.",url:"https://www.mediafire.com/file/MOD_PAKETI_2",notes:"1. Content Manager üzerinden CSP sürümünü kontrol et.\n2. Presets ve trafik dosyalarını ilgili klasörlere kopyala."},{title:"Yeni ETS2 Modu (Örnek)",game:"ets2",tag:"1.62 uyumlu",desc:"Kendi dorse, çekici veya harita modunun bağlantısını ekle.",url:"https://sharemods.com/MOD_PAKETI_3",notes:"1. Arşivden çıkan .scs dosyasını mod klasörüne bırak.\n2. Profil ekranında modun aktif olduğundan emin ol."}];let activeGame="all";const grid=document.getElementById("grid"),search=document.getElementById("search"),modalBg=document.getElementById("modalBg"),modalTitle=document.getElementById("modalTitle"),modalNotes=document.getElementById("modalNotes"),modalDownload=document.getElementById("modalDownload");function render(){const q=search.value.trim().toLowerCase();const list=MODS.filter(m=>(activeGame==="all"||m.game===activeGame)&&(!q||m.title.toLowerCase().includes(q)||m.desc.toLowerCase().includes(q)||m.tag.toLowerCase().includes(q)));grid.innerHTML=list.map(m=><article class="card"><div class="meta"><span class="tag">${m.game==="ets2"?"ETS2":"Assetto Corsa"}</span><span class="game">${m.tag}</span></div><h2>${m.title}</h2><p>${m.desc}</p><div class="actions"><a class="btn btn-primary" href="${m.url}" target="_blank" rel="noopener noreferrer">İndir</a><button onclick='openModal(${JSON.stringify(m.title)},${JSON.stringify(m.notes)},${JSON.stringify(m.url)})'>Kurulum Notu</button></div></article>).join("")||'<p class="sub">Aramanla eşleşen mod bulunamadı.</p>';}function openModal(t,n,u){modalTitle.textContent=t;modalNotes.textContent=n;modalDownload.href=u;modalBg.classList.add("open");}document.getElementById("closeModal").onclick=()=>modalBg.classList.remove("open");modalBg.onclick=e=>{if(e.target===modalBg)modalBg.classList.remove("open");};document.querySelectorAll(".filters button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".filters button").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeGame=b.dataset.game;render();});search.oninput=render;render();</script></body></html>
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ModDünyasıTR — ETS2 & Assetto Corsa</title>
+  <style>
+    :root{--bg:#0c0f14;--panel:#141922;--border:#263042;--text:#eef2f8;--muted:#9aa7bd;--accent:#3b82f6;--tag-bg:#1d293d;--tag-text:#93c5fd}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text)}
+    header{max-width:1040px;margin:0 auto;padding:28px 20px 16px;border-bottom:1px solid var(--border)}
+    h1{margin:0 0 6px;font-size:28px}.sub{margin:0;color:var(--muted)}
+    .toolbar{max-width:1040px;margin:18px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+    .filters,.search-wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    button,.btn{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    input{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:9px 12px;border-radius:10px;font-size:14px;min-width:220px}
+    .grid{max-width:1040px;margin:18px auto 48px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .tag{background:var(--tag-bg);color:var(--tag-text);padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600}
+    .game{font-size:12px;color:var(--muted)}
+    .card h2{margin:0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+    .actions{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
+    .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal-bg.open{display:flex}
+    .modal{background:var(--panel);border:1px solid var(--border);border-radius:14px;max-width:520px;width:100%;padding:20px;display:flex;flex-direction:column;gap:12px}
+    .modal h3{margin:0;font-size:20px}
+    .modal pre{margin:0;white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--text);font-family:inherit;line-height:1.5}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ModDünyasıTR</h1>
+    <p class="sub">ETS2, Assetto Corsa ve simülasyon modları — sürüm notları, kurulum ve indirme bağlantıları.</p>
+  </header>
+  <div class="toolbar">
+    <div class="filters">
+      <button class="active" data-game="all">Tümü</button>
+      <button data-game="ets2">ETS2</button>
+      <button data-game="assetto">Assetto Corsa</button>
+    </div>
+    <div class="search-wrap">
+      <input id="search" type="search" placeholder="Mod veya sürüm ara..." />
+    </div>
+  </div>
+  <main class="grid" id="grid"></main>
+  <div class="modal-bg" id="modalBg">
+    <div class="modal">
+      <h3 id="modalTitle"></h3>
+      <pre id="modalNotes"></pre>
+      <div class="actions">
+        <a class="btn btn-primary" id="modalDownload" target="_blank" rel="noopener noreferrer">İndirmeye Git</a>
+        <button id="closeModal">Kapat</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const MODS = [
+      {
+        title: "Özel Skin / Dorse Paketi",
+        game: "ets2",
+        tag: "1.62 uyumlu",
+        desc: "Mod yöneticisinde en üste taşı. İndirme linkini buraya ekleyebilirsin.",
+        url: "https://drive.google.com/drive/folders/MOD_PAKETI_1",
+        notes: "1. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.\n2. Mod Yöneticisinde en üste taşı ve aktifleştir."
+      },
+      {
+        title: "CSP & Trafik Ayar Paketi",
+        game: "assetto",
+        tag: "CSP gerekli",
+        desc: "Preset ve trafik dosyalarını ilgili klasörlere at.",
+        url: "https://www.mediafire.com/file/MOD_PAKETI_2",
+        notes: "1. Content Manager üzerinden CSP sürümünü kontrol et.\n2. Presets ve trafik dosyalarını ilgili klasörlere kopyala."
+      }
+    ];
+    let activeGame = "all";
+    const grid = document.getElementById("grid");
+    const search = document.getElementById("search");
+    const modalBg = document.getElementById("modalBg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalNotes = document.getElementById("modalNotes");
+    const modalDownload = document.getElementById("modalDownload");
+
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const list = MODS.filter(m =>
+        (activeGame === "all" || m.game === activeGame) &&
+        (!q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.tag.toLowerCase().includes(q))
+      );
+      grid.innerHTML = list.map(m => {
+        const safeTitle = encodeURIComponent(m.title);
+        return `
+          <article class="card">
+            <div class="meta">
+              <span class="tag">${m.game === "ets2" ? "ETS2" : "Assetto Corsa"}</span>
+              <span class="game">${m.tag}</span>
+            </div>
+            <h2>${m.title}</h2>
+            <p>${m.desc}</p>
+            <div class="actions">
+              <a class="btn btn-primary" href="${m.url}" target="_blank" rel="noopener noreferrer">İndir</a>
+              <button data-title="${safeTitle}" class="note-btn">Kurulum Notu</button>
+            </div>
+          </article>
+        `;
+      }).join("") || '<p class="sub">Aramanla eşleşen mod bulunamadı.</p>';
+
+      document.querySelectorAll(".note-btn").forEach(btn => {
+        btn.onclick = () => {
+          const title = decodeURIComponent(btn.dataset.title);
+          const mod = MODS.find(x => x.title === title);
+          if (!mod) return;
+          modalTitle.textContent = mod.title;
+          modalNotes.textContent = mod.notes;
+          modalDownload.href = mod.url;
+          modalBg.classList.add("open");
+        };
+      });
+    }
+
+    document.getElementById("closeModal").onclick = () => modalBg.classList.remove("open");
+    modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove("open"); };
+    document.querySelectorAll(".filters button").forEach(b => {
+      b.onclick = () => {
+        document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        activeGame = b.dataset.game;
+        render();
+      };
+    });
+    search.oninput = render;
+    render();
+  </script>
+</body>
+</html>
