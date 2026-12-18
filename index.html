@@ -28,6 +28,7 @@
     .modal{background:var(--panel);border:1px solid var(--border);border-radius:14px;max-width:520px;width:100%;padding:20px;display:flex;flex-direction:column;gap:12px}
     .modal h3{margin:0;font-size:20px}
     .modal pre{margin:0;white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--text);font-family:inherit;line-height:1.5}
+    .hidden{display:none!important}
   </style>
 </head>
 <body>
@@ -45,7 +46,26 @@
       <input id="search" type="search" placeholder="Mod veya sürüm ara..." />
     </div>
   </div>
-  <main class="grid" id="grid"></main>
+  <main class="grid" id="grid">
+    <article class="card" data-game="ets2" data-title="Özel Skin / Dorse Paketi" data-url="https://drive.google.com/drive/folders/MOD_PAKETI_1" data-notes="1. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.&#10;2. Mod Yöneticisinde en üste taşı ve aktifleştir.">
+      <div class="meta"><span class="tag">ETS2</span><span class="game">1.62 uyumlu</span></div>
+      <h2>Özel Skin / Dorse Paketi</h2>
+      <p>Mod yöneticisinde en üste taşı. İndirme linkini buraya ekleyebilirsin.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://drive.google.com/drive/folders/MOD_PAKETI_1" target="_blank" rel="noopener noreferrer">İndir</a>
+        <button class="note-btn">Kurulum Notu</button>
+      </div>
+    </article>
+    <article class="card" data-game="assetto" data-title="CSP & Trafik Ayar Paketi" data-url="https://www.mediafire.com/file/MOD_PAKETI_2" data-notes="1. Content Manager üzerinden CSP sürümünü kontrol et.&#10;2. Presets ve trafik dosyalarını ilgili klasörlere kopyala.">
+      <div class="meta"><span class="tag">Assetto Corsa</span><span class="game">CSP gerekli</span></div>
+      <h2>CSP & Trafik Ayar Paketi</h2>
+      <p>Preset ve trafik dosyalarını ilgili klasörlere at.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.mediafire.com/file/MOD_PAKETI_2" target="_blank" rel="noopener noreferrer">İndir</a>
+        <button class="note-btn">Kurulum Notu</button>
+      </div>
+    </article>
+  </main>
   <div class="modal-bg" id="modalBg">
     <div class="modal">
       <h3 id="modalTitle"></h3>
@@ -57,81 +77,38 @@
     </div>
   </div>
   <script>
-    const MODS = [
-      {
-        title: "Özel Skin / Dorse Paketi",
-        game: "ets2",
-        tag: "1.62 uyumlu",
-        desc: "Mod yöneticisinde en üste taşı. İndirme linkini buraya ekleyebilirsin.",
-        url: "https://drive.google.com/drive/folders/MOD_PAKETI_1",
-        notes: "1. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.\n2. Mod Yöneticisinde en üste taşı ve aktifleştir."
-      },
-      {
-        title: "CSP & Trafik Ayar Paketi",
-        game: "assetto",
-        tag: "CSP gerekli",
-        desc: "Preset ve trafik dosyalarını ilgili klasörlere at.",
-        url: "https://www.mediafire.com/file/MOD_PAKETI_2",
-        notes: "1. Content Manager üzerinden CSP sürümünü kontrol et.\n2. Presets ve trafik dosyalarını ilgili klasörlere kopyala."
-      }
-    ];
-    let activeGame = "all";
-    const grid = document.getElementById("grid");
+    const cards = Array.from(document.querySelectorAll("#grid .card"));
     const search = document.getElementById("search");
     const modalBg = document.getElementById("modalBg");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalNotes = document.getElementById("modalNotes");
-    const modalDownload = document.getElementById("modalDownload");
-
-    function render() {
+    let activeGame = "all";
+    function filterCards() {
       const q = search.value.trim().toLowerCase();
-      const list = MODS.filter(m =>
-        (activeGame === "all" || m.game === activeGame) &&
-        (!q || m.title.toLowerCase().includes(q) || m.desc.toLowerCase().includes(q) || m.tag.toLowerCase().includes(q))
-      );
-      grid.innerHTML = list.map(m => {
-        const safeTitle = encodeURIComponent(m.title);
-        return `
-          <article class="card">
-            <div class="meta">
-              <span class="tag">${m.game === "ets2" ? "ETS2" : "Assetto Corsa"}</span>
-              <span class="game">${m.tag}</span>
-            </div>
-            <h2>${m.title}</h2>
-            <p>${m.desc}</p>
-            <div class="actions">
-              <a class="btn btn-primary" href="${m.url}" target="_blank" rel="noopener noreferrer">İndir</a>
-              <button data-title="${safeTitle}" class="note-btn">Kurulum Notu</button>
-            </div>
-          </article>
-        `;
-      }).join("") || '<p class="sub">Aramanla eşleşen mod bulunamadı.</p>';
-
-      document.querySelectorAll(".note-btn").forEach(btn => {
-        btn.onclick = () => {
-          const title = decodeURIComponent(btn.dataset.title);
-          const mod = MODS.find(x => x.title === title);
-          if (!mod) return;
-          modalTitle.textContent = mod.title;
-          modalNotes.textContent = mod.notes;
-          modalDownload.href = mod.url;
-          modalBg.classList.add("open");
-        };
+      cards.forEach(c => {
+        const matchGame = activeGame === "all" || c.dataset.game === activeGame;
+        const matchText = !q || c.textContent.toLowerCase().includes(q);
+        c.classList.toggle("hidden", !(matchGame && matchText));
       });
     }
-
-    document.getElementById("closeModal").onclick = () => modalBg.classList.remove("open");
-    modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove("open"); };
     document.querySelectorAll(".filters button").forEach(b => {
       b.onclick = () => {
         document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active"));
         b.classList.add("active");
         activeGame = b.dataset.game;
-        render();
+        filterCards();
       };
     });
-    search.oninput = render;
-    render();
+    search.oninput = filterCards;
+    document.querySelectorAll(".note-btn").forEach(btn => {
+      btn.onclick = () => {
+        const card = btn.closest(".card");
+        document.getElementById("modalTitle").textContent = card.dataset.title;
+        document.getElementById("modalNotes").textContent = card.dataset.notes;
+        document.getElementById("modalDownload").href = card.dataset.url;
+        modalBg.classList.add("open");
+      };
+    });
+    document.getElementById("closeModal").onclick = () => modalBg.classList.remove("open");
+    modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove("open"); };
   </script>
 </body>
 </html>
