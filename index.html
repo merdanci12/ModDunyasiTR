@@ -32,6 +32,8 @@
     .detail-box.open{display:block}
     .detail-box h2{margin:0 0 8px;font-size:24px}
     .detail-box p{margin:0;color:var(--muted);line-height:1.6}
+    .gate-box{margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+    .locked{opacity:.45;pointer-events:none}
     code{background:var(--bg);border:1px solid var(--border);padding:2px 6px;border-radius:6px;color:var(--text)}
     .hidden{display:none!important}
   </style>
@@ -54,7 +56,7 @@
       </div>
     </div>
     <main class="grid" id="grid">
-      <article class="card" data-game="ets2" data-page="ets2" data-title="ETS2 Yeni Mod" data-notes="1. İndir butonuna basıp ETS2 indirme bölümüne geç.&#10;2. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.">
+      <article class="card" data-game="ets2" data-page="ets2" data-title="ETS2 Yeni Mod" data-notes="1. İndir butonuna basıp ETS2 indirme bölümüne geç.&#10;2. Adımları tamamlayıp indirme bağlantısına git.&#10;3. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.">
         <div class="meta"><span class="tag">ETS2</span><span class="game">1.62 uyumlu</span></div>
         <h2>ETS2 Yeni Mod</h2>
         <p>Kısa açıklama buraya.</p>
@@ -63,7 +65,7 @@
           <button class="note-btn">Kurulum Notu</button>
         </div>
       </article>
-      <article class="card" data-game="assetto" data-page="assetto" data-title="Assetto Corsa Yeni Mod" data-notes="1. İndir butonuna basıp Assetto Corsa indirme bölümüne geç.&#10;2. Mod klasörünü assettocorsa/content/cars veya tracks içine at.">
+      <article class="card" data-game="assetto" data-page="assetto" data-title="Assetto Corsa Yeni Mod" data-notes="1. İndir butonuna basıp Assetto Corsa indirme bölümüne geç.&#10;2. Adımları tamamlayıp indirme bağlantısına git.&#10;3. Mod klasörünü assettocorsa/content/cars veya tracks içine at.">
         <div class="meta"><span class="tag">Assetto Corsa</span><span class="game">CSP gerekli</span></div>
         <h2>Assetto Corsa Yeni Mod</h2>
         <p>Kısa açıklama buraya.</p>
@@ -79,8 +81,15 @@
     <div class="meta" style="margin-bottom:10px"><span class="tag">ETS2</span><span class="game">1.62 uyumlu</span></div>
     <h2>ETS2 Yeni Mod</h2>
     <p>Kurulum: <code>.scs</code> dosyasını <code>Belgeler/Euro Truck Simulator 2/mod</code> klasörüne atıp Mod Yöneticisinde aktifleştir.</p>
-    <div class="actions" style="margin-top:20px">
-      <a class="btn btn-primary" href="https://ets2.lt/" target="_blank" rel="noopener noreferrer">Dosyayı İndir</a>
+    <div class="gate-box">
+      <div class="actions">
+        <a class="btn gate-sub" href="https://www.youtube.com/@safakbilgin11?sub_confirmation=1" target="_blank" rel="noopener noreferrer">1. Abone Ol</a>
+        <a class="btn gate-like locked" href="https://www.youtube.com/@safakbilgin11" target="_blank" rel="noopener noreferrer">2. Videoyu Beğen</a>
+        <a class="btn btn-primary gate-go locked" href="https://ets2.lt/" target="_blank" rel="noopener noreferrer">3. Linke Git</a>
+      </div>
+      <p class="game gate-status" style="margin-top:8px">Önce 1. adımdan abone ol, sonra beğeni ve link açılır.</p>
+    </div>
+    <div class="actions" style="margin-top:18px">
       <button class="btn back-home">Ana Sayfaya Dön</button>
     </div>
   </section>
@@ -89,8 +98,15 @@
     <div class="meta" style="margin-bottom:10px"><span class="tag">Assetto Corsa</span><span class="game">CSP gerekli</span></div>
     <h2>Assetto Corsa Yeni Mod</h2>
     <p>Kurulum: Mod klasörünü <code>assettocorsa/content/cars</code> veya <code>tracks</code> içine at.</p>
-    <div class="actions" style="margin-top:20px">
-      <a class="btn btn-primary" href="https://www.dpcgruptr.com/" target="_blank" rel="noopener noreferrer">Dosyayı İndir</a>
+    <div class="gate-box">
+      <div class="actions">
+        <a class="btn gate-sub" href="https://www.youtube.com/@safakbilgin11?sub_confirmation=1" target="_blank" rel="noopener noreferrer">1. Abone Ol</a>
+        <a class="btn gate-like locked" href="https://www.youtube.com/@safakbilgin11" target="_blank" rel="noopener noreferrer">2. Videoyu Beğen</a>
+        <a class="btn btn-primary gate-go locked" href="https://www.dpcgruptr.com/" target="_blank" rel="noopener noreferrer">3. Linke Git</a>
+      </div>
+      <p class="game gate-status" style="margin-top:8px">Önce 1. adımdan abone ol, sonra beğeni ve link açılır.</p>
+    </div>
+    <div class="actions" style="margin-top:18px">
       <button class="btn back-home">Ana Sayfaya Dön</button>
     </div>
   </section>
@@ -164,6 +180,30 @@
     };
     document.getElementById("closeModal").onclick = () => modalBg.classList.remove("open");
     modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove("open"); };
+
+    document.querySelectorAll(".gate-box").forEach(box => {
+      const subBtn = box.querySelector(".gate-sub");
+      const likeBtn = box.querySelector(".gate-like");
+      const goBtn = box.querySelector(".gate-go");
+      const status = box.querySelector(".gate-status");
+      let subDone = false;
+
+      subBtn.addEventListener("click", () => {
+        setTimeout(() => {
+          subDone = true;
+          likeBtn.classList.remove("locked");
+          status.textContent = "Harika, şimdi 2. adımdan videoyu beğen.";
+        }, 1500);
+      });
+
+      likeBtn.addEventListener("click", () => {
+        if (!subDone) return;
+        setTimeout(() => {
+          goBtn.classList.remove("locked");
+          status.textContent = "Adımlar tamamlandı, 3. butondan linke gidebilirsin.";
+        }, 1500);
+      });
+    });
   </script>
 </body>
 </html>
