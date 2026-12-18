@@ -13,7 +13,7 @@
     .toolbar{max-width:1040px;margin:18px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
     .filters,.search-wrap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
     button,.btn{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:9px 14px;border-radius:10px;cursor:pointer;font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
-    button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+    button.active{background:var(--accent);border-color:var(--accent);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
     input{background:var(--panel);color:var(--text);border:1px solid var(--border);padding:9px 12px;border-radius:10px;font-size:14px;min-width:220px}
     .grid{max-width:1040px;margin:18px auto 48px;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
     .card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px}
@@ -22,83 +22,107 @@
     .game{font-size:12px;color:var(--muted)}
     .card h2{margin:0;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
     .actions{display:flex;gap:8px;margin-top:auto;padding-top:6px;flex-wrap:wrap}
-    .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .btn-primary{background:var(--accent);border-color:var(--accent);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
     .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
     .modal-bg.open{display:flex}
     .modal{background:var(--panel);border:1px solid var(--border);border-radius:14px;max-width:520px;width:100%;padding:20px;display:flex;flex-direction:column;gap:12px}
     .modal h3{margin:0;font-size:20px}
     .modal pre{margin:0;white-space:pre-wrap;background:var(--bg);border:1px solid var(--border);padding:12px;border-radius:10px;color:var(--text);font-family:inherit;line-height:1.5}
+    .detail-box{max-width:720px;margin:32px auto 48px;padding:24px;background:var(--panel);border:1px solid var(--border);border-radius:16px;display:none}
+    .detail-box.open{display:block}
+    .detail-box h2{margin:0 0 8px;font-size:24px}
+    .detail-box p{margin:0;color:var(--muted);line-height:1.6}
+    code{background:var(--bg);border:1px solid var(--border);padding:2px 6px;border-radius:6px;color:var(--text)}
     .hidden{display:none!important}
   </style>
 </head>
 <body>
   <header>
     <h1>ModDünyasıTR</h1>
-    <p class="sub">ETS2, Assetto Corsa ve simülasyon modları — sürüm notları, kurulum ve indirme bağlantıları.</p>
+    <p class="sub">ETS2 ve Assetto Corsa mod indirme sayfaları.</p>
   </header>
-  <div class="toolbar">
-    <div class="filters">
-      <button class="active" data-game="all">Tümü</button>
-      <button data-game="ets2">ETS2</button>
-      <button data-game="assetto">Assetto Corsa</button>
+
+  <div id="homeView">
+    <div class="toolbar">
+      <div class="filters">
+        <button class="active" data-game="all">Tümü</button>
+        <button data-game="ets2">ETS2</button>
+        <button data-game="assetto">Assetto Corsa</button>
+      </div>
+      <div class="search-wrap">
+        <input id="search" type="search" placeholder="Mod veya sürüm ara..." />
+      </div>
     </div>
-    <div class="search-wrap">
-      <input id="search" type="search" placeholder="Mod veya sürüm ara..." />
-    </div>
+    <main class="grid" id="grid">
+      <article class="card" data-game="ets2" data-page="ets2" data-title="ETS2 Yeni Mod" data-notes="1. İndir butonuna basıp ETS2 indirme bölümüne geç.&#10;2. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.">
+        <div class="meta"><span class="tag">ETS2</span><span class="game">1.62 uyumlu</span></div>
+        <h2>ETS2 Yeni Mod</h2>
+        <p>Kısa açıklama buraya.</p>
+        <div class="actions">
+          <button class="btn btn-primary open-page" data-page="ets2">İndir</button>
+          <button class="note-btn">Kurulum Notu</button>
+        </div>
+      </article>
+      <article class="card" data-game="assetto" data-page="assetto" data-title="Assetto Corsa Yeni Mod" data-notes="1. İndir butonuna basıp Assetto Corsa indirme bölümüne geç.&#10;2. Mod klasörünü assettocorsa/content/cars veya tracks içine at.">
+        <div class="meta"><span class="tag">Assetto Corsa</span><span class="game">CSP gerekli</span></div>
+        <h2>Assetto Corsa Yeni Mod</h2>
+        <p>Kısa açıklama buraya.</p>
+        <div class="actions">
+          <button class="btn btn-primary open-page" data-page="assetto">İndir</button>
+          <button class="note-btn">Kurulum Notu</button>
+        </div>
+      </article>
+    </main>
   </div>
-  <main class="grid" id="grid">
-    <article class="card" data-game="ets2" data-title="ETS2 Yeni Mod" data-url="https://drive.google.com/drive/folders/ETS2_LINK_BURAYA" data-notes="1. .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.&#10;2. Mod Yöneticisinde aktifleştir.">
-      <div class="meta"><span class="tag">ETS2</span><span class="game">1.62 uyumlu</span></div>
-      <h2>ETS2 Yeni Mod</h2>
-      <p>Kısa açıklama buraya.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://drive.google.com/drive/folders/ETS2_LINK_BURAYA" target="_blank" rel="noopener noreferrer">İndir</a>
-        <button class="note-btn">Kurulum Notu</button>
-      </div>
-    </article>
-    <article class="card" data-game="assetto" data-title="Assetto Corsa Yeni Mod" data-url="https://www.mediafire.com/file/AC_LINK_BURAYA" data-notes="1. Mod klasörünü assettocorsa/content/cars veya tracks içine at.&#10;2. Content Manager üzerinden kontrol et.">
-      <div class="meta"><span class="tag">Assetto Corsa</span><span class="game">CSP gerekli</span></div>
-      <h2>Assetto Corsa Yeni Mod</h2>
-      <p>Kısa açıklama buraya.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.mediafire.com/file/AC_LINK_BURAYA" target="_blank" rel="noopener noreferrer">İndir</a>
-        <button class="note-btn">Kurulum Notu</button>
-      </div>
-    </article>
-    <article class="card" data-game="ets2" data-title="ETS2.lt Mod Dizini" data-url="https://ets2.lt/" data-notes="Kaynak: ets2.lt (dış mod dizini)&#10;1. Açılan sayfadan sürümüne uygun modu seç.&#10;2. İndirilen .scs dosyasını Belgeler/Euro Truck Simulator 2/mod klasörüne at.&#10;3. Mod Yöneticisinde aktifleştir.">
-      <div class="meta"><span class="tag">ETS2</span><span class="game">Portal / Sürüme göre</span></div>
-      <h2>ETS2.lt Mod Dizini</h2>
-      <p>Topluluk modları için harici kaynak dizini — sürüm uyumluluğunu indirmeden önce kontrol et.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://ets2.lt/" target="_blank" rel="noopener noreferrer">Kaynağa Git</a>
-        <button class="note-btn">Kurulum Notu</button>
-      </div>
-    </article>
-    <article class="card" data-game="ets2" data-title="DPC Grup TR" data-url="https://www.dpcgruptr.com/" data-notes="Kaynak: dpcgruptr.com (izin/kaynak bağlantısı)&#10;1. Site üzerinden ilgili mod veya paket sayfasını aç.&#10;2. Sürüm uyumluluğunu kontrol edip dosyaları ilgili klasöre aktar.">
-      <div class="meta"><span class="tag">ETS2</span><span class="game">Kaynak / Topluluk</span></div>
-      <h2>DPC Grup TR</h2>
-      <p>Güncel mod paylaşımları ve duyurular için harici kaynak bağlantısı.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://www.dpcgruptr.com/" target="_blank" rel="noopener noreferrer">Kaynağa Git</a>
-        <button class="note-btn">Kurulum Notu</button>
-      </div>
-    </article>
-  </main>
+
+  <section class="detail-box" id="page-ets2">
+    <div class="meta" style="margin-bottom:10px"><span class="tag">ETS2</span><span class="game">1.62 uyumlu</span></div>
+    <h2>ETS2 Yeni Mod</h2>
+    <p>Kurulum: <code>.scs</code> dosyasını <code>Belgeler/Euro Truck Simulator 2/mod</code> klasörüne atıp Mod Yöneticisinde aktifleştir.</p>
+    <div class="actions" style="margin-top:20px">
+      <a class="btn btn-primary" href="https://ets2.lt/" target="_blank" rel="noopener noreferrer">Dosyayı İndir</a>
+      <button class="btn back-home">Ana Sayfaya Dön</button>
+    </div>
+  </section>
+
+  <section class="detail-box" id="page-assetto">
+    <div class="meta" style="margin-bottom:10px"><span class="tag">Assetto Corsa</span><span class="game">CSP gerekli</span></div>
+    <h2>Assetto Corsa Yeni Mod</h2>
+    <p>Kurulum: Mod klasörünü <code>assettocorsa/content/cars</code> veya <code>tracks</code> içine at.</p>
+    <div class="actions" style="margin-top:20px">
+      <a class="btn btn-primary" href="https://www.dpcgruptr.com/" target="_blank" rel="noopener noreferrer">Dosyayı İndir</a>
+      <button class="btn back-home">Ana Sayfaya Dön</button>
+    </div>
+  </section>
+
   <div class="modal-bg" id="modalBg">
     <div class="modal">
       <h3 id="modalTitle"></h3>
       <pre id="modalNotes"></pre>
       <div class="actions">
-        <a class="btn btn-primary" id="modalDownload" target="_blank" rel="noopener noreferrer">İndirmeye Git</a>
+        <button class="btn btn-primary" id="modalGoPage">İndirme Bölümüne Git</button>
         <button id="closeModal">Kapat</button>
       </div>
     </div>
   </div>
+
   <script>
+    const homeView = document.getElementById("homeView");
+    const pageEts2 = document.getElementById("page-ets2");
+    const pageAssetto = document.getElementById("page-assetto");
     const cards = Array.from(document.querySelectorAll("#grid .card"));
     const search = document.getElementById("search");
     const modalBg = document.getElementById("modalBg");
     let activeGame = "all";
+    let currentModalPage = "ets2";
+
+    function showPage(page) {
+      homeView.classList.toggle("hidden", page !== "home");
+      pageEts2.classList.toggle("open", page === "ets2");
+      pageAssetto.classList.toggle("open", page === "assetto");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
     function filterCards() {
       const q = search.value.trim().toLowerCase();
       cards.forEach(c => {
@@ -107,6 +131,7 @@
         c.classList.toggle("hidden", !(matchGame && matchText));
       });
     }
+
     document.querySelectorAll(".filters button").forEach(b => {
       b.onclick = () => {
         document.querySelectorAll(".filters button").forEach(x => x.classList.remove("active"));
@@ -116,15 +141,27 @@
       };
     });
     search.oninput = filterCards;
+
+    document.querySelectorAll(".open-page").forEach(btn => {
+      btn.onclick = () => showPage(btn.dataset.page);
+    });
+    document.querySelectorAll(".back-home").forEach(btn => {
+      btn.onclick = () => showPage("home");
+    });
+
     document.querySelectorAll(".note-btn").forEach(btn => {
       btn.onclick = () => {
         const card = btn.closest(".card");
+        currentModalPage = card.dataset.page;
         document.getElementById("modalTitle").textContent = card.dataset.title;
         document.getElementById("modalNotes").textContent = card.dataset.notes;
-        document.getElementById("modalDownload").href = card.dataset.url;
         modalBg.classList.add("open");
       };
     });
+    document.getElementById("modalGoPage").onclick = () => {
+      modalBg.classList.remove("open");
+      showPage(currentModalPage);
+    };
     document.getElementById("closeModal").onclick = () => modalBg.classList.remove("open");
     modalBg.onclick = e => { if (e.target === modalBg) modalBg.classList.remove("open"); };
   </script>
